@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First split-screen Game Boy or GBA session in RetroArch · DualBoy</title>
+  <meta name="description" content="Build DualBoy for Linux x86-64 and start local Game Boy, Game Boy Color, or GBA link-cable multiplayer on one device in RetroArch.">
+  <link rel="canonical" href="https://desm-it.github.io/DualBoy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DualBoy">
+  <meta property="og:title" content="First split-screen Game Boy or GBA session in RetroArch · DualBoy">
+  <meta property="og:description" content="Build DualBoy for Linux x86-64 and start local Game Boy, Game Boy Color, or GBA link-cable multiplayer on one device in RetroArch.">
+  <meta property="og:url" content="https://desm-it.github.io/DualBoy/">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">DualBoy</a>
+      <nav aria-label="Guide navigation">
+        <a href="#build">Build</a>
+        <a href="#play">Play</a>
+        <a href="https://github.com/desm-it/DualBoy">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">RetroArch · Linux x86-64</p>
+          <h1 id="page-title">Play Game Boy or GBA split screen in RetroArch</h1>
+          <p class="lede">Share one screen with a friend. DualBoy is an experimental core for local link-cable multiplayer on the same device, with separate controls and saves for both players.</p>
+          <div class="actions">
+            <a class="button" href="#build">Build DualBoy</a>
+            <a class="button secondary" href="#play">Start a session</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="./hero.svg" width="696" height="478" alt="Pixel art showing two players with independent views side by side on one handheld.">
+          <figcaption>Two players, two views, one RetroArch session.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap guide">
+      <section id="build" aria-labelledby="build-title">
+        <h2 id="build-title">Build the core and add it to RetroArch</h2>
+        <p>Install RetroArch on your Linux x86-64 device. For the build, you need Git, Make, and a running Docker installation that can run <code>linux/amd64</code> containers. On Steam Deck, you can build on another computer and transfer the two files below.</p>
+        <pre><code>git clone --recurse-submodules https://github.com/desm-it/DualBoy.git
+cd DualBoy
+make linux-x86_64</code></pre>
+        <ol class="steps">
+          <li>
+            <h3>Find RetroArch’s folders</h3>
+            <p>In the RetroArch installation you’ll use, open <strong>Settings → Directory</strong> and note the paths for <strong>Cores</strong> and <strong>Core Info</strong>. If Core Info is read-only, set it to a writable directory that your RetroArch installation can access. On Steam Deck, use the same RetroArch installation you launch in Game Mode. See the <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md">Steam Deck and Flatpak setup</a>.</p>
+          </li>
+          <li>
+            <h3>Copy both files and load the core</h3>
+            <p>Copy <code>build-linux-x86_64/dualboy_libretro.so</code> into Cores and <code>dualboy_libretro.info</code> from the checkout into Core Info. Restart RetroArch, choose <strong>Load Core → DualBoy</strong>, and confirm it appears under <strong>Information → Core Information</strong>. Game Boy, Game Boy Color, and Game Boy Advance can boot without an external BIOS file.</p>
+          </li>
+        </ol>
+      </section>
+      <section id="play" aria-labelledby="play-title">
+        <h2 id="play-title">Put two players on one screen</h2>
+        <p>A friend brings a second controller. You have one Steam Deck and a link-compatible racing game. How do you get both players to the starting line?</p>
+        <p><strong>Steam Deck testing is still in progress.</strong> An earlier build crashed at startup with some GBA games. The fix passed automated tests. It still needs a check with the affected games, and two physical Bluetooth controllers have yet to be verified together.</p>
+        <p>With DualBoy selected, choose <strong>Load Content</strong> and open one <code>.gb</code>, <code>.gbc</code>, or <code>.gba</code> cartridge file you have permission to use. Each player gets an independent instance of the same cartridge.</p>
+        <p>With content running, check <strong>Quick Menu → Core Options</strong> for <strong>Display Mode → Dual</strong>, <strong>Dual-screen Layout → Side by Side</strong>, and <strong>Local Link → Enabled</strong>. If your software supports link play, use its in-game link menu. Keep Local Link enabled during play. Changing it in a GBA session resets both machines.</p>
+        <p>Player 1 uses RetroArch controller port 1 by default, and Player 2 uses port 2. Press a button on each pad to see which view responds. If the Deck’s built-in controls occupy port 1, check where the external pads appear and select those ports in DualBoy’s <strong>Player Controller</strong> options. Set RetroArch’s <strong>Maximum Users</strong> at least as high as the highest port you select. Audio comes from Player 1.</p>
+        <p>For the race, open the game’s link menu on both sides. Check that each controller moves only its own selection and both players appear in the same race. Link behavior depends on the game.</p>
+      </section>
+      <section aria-labelledby="cartridges-title">
+        <h2 id="cartridges-title">Give each player a different cartridge</h2>
+        <p>Choose <strong>Load Subsystem → DualBoy two-player link</strong> and add Player 1’s file before Player 2’s. Pair two GBA cartridges or use a GB/GBC pair with compatible link modes.</p>
+        <p>For a launcher that needs one file, save <code>two-players.m3u</code> beside your cartridges. Use your real filenames, one per line in player order. Open the playlist with <strong>Load Content</strong> and DualBoy selected.</p>
+        <pre><code>player-one.gba
+player-two.gba</code></pre>
+        <p>For separate cartridge-based save files, use the playlist and see the <a href="https://github.com/desm-it/DualBoy/blob/main/docs/saves.md">save and backup notes</a>.</p>
+      </section>
+      <aside class="note" aria-label="What the tests cover">
+        <p><strong>Check the build without a cartridge.</strong> Run <code>make test-linux-x86_64</code> from the checkout. The automated suite generates test cartridges and exercises GB/GBC and GBA link behavior in its harness. For a live RetroArch session, check your own display, controllers, and link mode. See the <a href="https://github.com/desm-it/DualBoy/blob/main/docs/status.md">implementation status</a> for test coverage and separate Nintendo DS limits.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Find source, build notes, and current platform details in the <a href="https://github.com/desm-it/DualBoy">DualBoy repository</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
