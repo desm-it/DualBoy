@@ -1,11 +1,24 @@
 # DualBoy
 
-DualBoy is an experimental Libretro core that combines SameBoy, mGBA, and
-melonDS so two local handheld systems can run together in one split-screen
-RetroArch session.
+DualBoy is an experimental Libretro core for local two-player split-screen
+emulation in RetroArch. It uses SameBoy, mGBA, and melonDS for Game Boy,
+Game Boy Color, Game Boy Advance, and Nintendo DS. The reference build targets
+Linux x86-64.
 
-Validation is currently Steam Deck-focused; use the links below to jump directly
-to the relevant sections.
+**[DualBoy quick-start guide](https://desm-it.github.io/DualBoy/)** · [Build](#build) · [Steam Deck setup](docs/steam-deck.md)
+
+## Put two players on one screen
+
+If a friend brings a second controller, start with one Game Boy, Game Boy Color,
+or Game Boy Advance cartridge file you have permission to use. Each player gets
+an independent instance of the same cartridge, with their own controls and save.
+
+1. [Build the Linux x86-64 core](#build) and [install both files in RetroArch](#install-in-retroarch).
+2. Choose **Load Core → DualBoy**, then **Load Content** and open the cartridge.
+3. If you need to adjust the view, check **Display Mode → Dual** and **Dual-screen Layout → Side by Side** under **Quick Menu → Core Options**. Check **Local Link → Enabled** for software that supports link play. Switching Local Link during a GBA session resets both instances.
+
+Nintendo DS local wireless remains experimental. See [implementation status](docs/status.md)
+for automated test coverage and the remaining RetroArch and physical Steam Deck checks.
 
 ## Index
 
@@ -18,17 +31,15 @@ to the relevant sections.
 - [Steam Deck](#steam-deck)
 - [Scope and licenses](#scope-and-licenses)
 
-Current behavior is intentionally focused on local two-player flows (duplicate ROM
-mode, the `dualboylink` subsystem, or two-entry M3U). It includes no nested core
-loading and no official claims beyond local local-multiplayer features.
+Local two-player workflows include duplicate ROM mode, the `dualboylink`
+subsystem, and two-entry M3U playlists. Each runs in a single DualBoy core.
 
-The project is validated with source-generated ROM fixtures and does not include
+Automated tests use source-generated ROM fixtures. The repository does not include
 commercial ROMs, BIOS files, firmware, user saves, or private artifacts.
 
-See [implementation status](docs/status.md) for precise current evidence and
-known limitations.
-
 ## Build
+
+The reference build needs Git, Make, and Docker with `linux/amd64` container support.
 
 Initialize the pinned upstream revisions before any build:
 
@@ -259,9 +270,10 @@ launcher cannot express a Libretro subsystem. Flatpak and EmuDeck paths differ
 from system-package paths; detailed discovery, installation, controller, and
 backup guidance is in [Steam Deck setup](docs/steam-deck.md).
 
-The general Steam Deck installation procedure has been exercised with the prior
-GBA core. This core is only tested on Steam Deck at present; broader platform
-coverage is explicitly tracked as a future task.
+A pre-NDS Linux x86-64 build launched in RetroArch on a physical Steam Deck,
+then crashed at startup with several GBA titles. The fix passed a synthetic
+regression test. See [implementation status](docs/status.md) for the remaining
+checks with the affected titles, physical controllers and NDS local wireless.
 
 ## Scope and licenses
 
