@@ -3,117 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Split-screen Game Boy, GBA and Nintendo DS in RetroArch · DualBoy</title>
-  <meta name="description" content="Why I built a RetroArch core for split-screen Game Boy, GBC, GBA and Nintendo DS. Set up both controllers on Linux and try the DS touchscreens.">
+  <title>DualBoy · Two-player RetroArch setup for Steam Deck</title>
+  <meta name="description" content="Set up DualBoy for two players on one Steam Deck in RetroArch. Start with Game Boy, Game Boy Color or Game Boy Advance. Nintendo DS local wireless is experimental.">
   <link rel="canonical" href="https://desm-it.github.io/DualBoy/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DualBoy">
-  <meta property="og:title" content="Split-screen Game Boy, GBA and Nintendo DS in RetroArch · DualBoy">
-  <meta property="og:description" content="Why I built a RetroArch core for split-screen Game Boy, GBC, GBA and Nintendo DS. Set up both controllers on Linux and try the DS touchscreens.">
+  <meta property="og:title" content="DualBoy · Two-player RetroArch setup for Steam Deck">
+  <meta property="og:description" content="Set up two controllers for side-by-side handheld games in RetroArch, with separate saves for each player.">
   <meta property="og:url" content="https://desm-it.github.io/DualBoy/">
-  <link rel="stylesheet" href="./site.css">
+  <meta property="og:image" content="https://desm-it.github.io/DualBoy/img/flight.webp">
+  <meta property="og:image:alt" content="A Steam Deck and two wireless controllers on an airplane tray table">
+  <link rel="stylesheet" href="./site.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the guide</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">DualBoy</a>
-      <nav aria-label="Guide navigation">
-        <a href="#build">Build</a>
-        <a href="#play">Play</a>
-        <a href="https://github.com/desm-it/DualBoy">GitHub</a>
-      </nav>
-    </div>
-  </header>
   <main id="main">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">RetroArch · Linux x86-64</p>
-          <h1 id="page-title">How I put handheld games on a split screen</h1>
-          <p class="lede">I wanted to sit on the couch, hand a friend a controller and race on the TV. The catch with a Game Boy race was that the game expected a second Game Boy at the other end of a link cable.</p>
-          <p class="lede">I found ways to link handhelds in emulators, but I couldn’t find one RetroArch setup that covered Game Boy, Game Boy Color, GBA and Nintendo DS on the same computer. So I started putting the pieces together in an experimental core called DualBoy.</p>
-          <div class="actions">
-            <a href="#build">Build and install</a>
-            <a href="#play">Set up both players</a>
-            <a href="#nds">Nintendo DS</a>
-          </div>
-        </div>
-        <figure class="hero-art">
-          <img src="./hero.svg" width="696" height="478" alt="Two controllers sit below a TV showing side-by-side views of the same race. Player 1 drives the pink car and Player 2 the mint one.">
-          <figcaption>Here’s the setup I had in mind. I’m driving the pink car on the left. On my friend’s side, I’m just up the road.</figcaption>
-        </figure>
+    <header class="intro">
+      <div class="masthead">
+        <h1 id="page-title">DualBoy</h1>
+        <nav aria-label="Guide navigation">
+          <a href="#build">Setup</a>
+          <a href="https://github.com/desm-it/DualBoy">GitHub</a>
+        </nav>
       </div>
-    </section>
-    <div class="wrap guide">
-      <section id="inside" aria-labelledby="code-title">
-        <h2 id="code-title">Where does the second handheld come from?</h2>
-        <p>When you open one cartridge file, DualBoy starts two copies of the handheld inside the same core. They read the same game data, but each has its own memory and save. That’s why one of us can be picking a car while the other is still on the title screen.</p>
-        <p>I started with <a href="https://github.com/desm-it/DualBoy/commit/14d4ec9d826ea50cca2c01945ec5099b56070c11">two SameBoy instances</a> for Game Boy and Game Boy Color. They pass bits back and forth like a link cable. For Game Boy Advance, I used <a href="https://github.com/desm-it/DualBoy/commit/655ce0e6a8f88d934c966c61c6875f89e9b79263">mGBA’s multiplayer work</a> to keep the handhelds in step while they exchange data. <a href="https://github.com/desm-it/DualBoy/commit/0ec29b94ff01971471b413e4c05c2237004bcb77">Nintendo DS came later</a>. It uses two melonDS consoles and an experimental local wireless link.</p>
-        <p>Each time RetroArch asks for a frame, DualBoy <a href="https://github.com/desm-it/DualBoy/blob/280991ee41be76e8a505e3b5bd753f78e8689c9a/src/libretro/libretro_core.c#L1696-L1724">reads both controllers</a> and <a href="https://github.com/desm-it/DualBoy/blob/280991ee41be76e8a505e3b5bd753f78e8689c9a/src/frontend/session.c#L256-L304">runs both machines</a>. In the default side-by-side layout, the <a href="https://github.com/desm-it/DualBoy/blob/280991ee41be76e8a505e3b5bd753f78e8689c9a/src/frontend/compositor.c#L267-L310">compositor</a> copies each row of my screen next to the same row of my friend’s screen. RetroArch gets one image to put on the TV.</p>
-      </section>
-      <section id="build" aria-labelledby="build-title">
-        <h2 id="build-title">Build the core and add it to RetroArch</h2>
-        <p>Install RetroArch on your Linux x86-64 device. For the build, you need Git, Make, and a running Docker installation that can run <code>linux/amd64</code> containers. On Steam Deck, you can build on another computer and transfer the two files below.</p>
+      <p>I wanted to play Game Boy games with a friend on a single Steam Deck to get through our 10-hour flight.</p>
+      <p>This RetroArch core runs two emulated handhelds side by side, Game Boy, GBA or <a href="#nds">Nintendo DS</a>.</p>
+      <img class="flight" src="./img/flight.webp" width="1536" height="1024" alt="A Steam Deck with its screen off and two wireless 8BitDo Lite 2 controllers, one turquoise and one coral, on an airplane tray table." fetchpriority="high">
+    </header>
+
+    <div class="guide">
+      <section class="step" id="build">
+        <h2>Build the core</h2>
+        <p>Install RetroArch on your Steam Deck. You can build DualBoy on another computer with Git, Make and Docker. Check that Docker can run <code>linux/amd64</code> containers, then run these commands in a terminal.</p>
         <pre><code>git clone --recurse-submodules https://github.com/desm-it/DualBoy.git
 cd DualBoy
 make linux-x86_64</code></pre>
-        <ol class="steps">
-          <li>
-            <h3>Find RetroArch’s folders</h3>
-            <p>In the RetroArch installation you’ll use, open <strong>Settings → Directory</strong> and note the paths for <strong>Cores</strong> and <strong>Core Info</strong>. If Core Info is read-only, set it to a writable directory that your RetroArch installation can access. On Steam Deck, use the same RetroArch installation you launch in Game Mode. See the <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md">Steam Deck and Flatpak setup</a>.</p>
-          </li>
-          <li>
-            <h3>Copy both files and load the core</h3>
-            <p>Copy <code>build-linux-x86_64/dualboy_libretro.so</code> into Cores and <code>dualboy_libretro.info</code> from the checkout into Core Info. Restart RetroArch, choose <strong>Load Core → DualBoy</strong>, and confirm it appears under <strong>Information → Core Information</strong>. GB, GBC and GBA can boot without an external BIOS file. For DS, DualBoy uses melonDS’s built-in BIOS and generates firmware for each console.</p>
-          </li>
-        </ol>
       </section>
-      <section id="play" aria-labelledby="play-title">
-        <h2 id="play-title">Check the saves, then set up both players</h2>
-        <aside class="note" aria-label="Before loading a cartridge">
-          <p><strong>Back up your saves before loading.</strong> Find <strong>Save Files</strong> under <strong>Settings → Directory</strong>, then close RetroArch and copy that folder somewhere separate. Keep your <code>.srm</code> and <code>.srm.2</code> saves and any generated <code>.firmware.bin</code> and <code>.firmware.bin.2</code> files. For a first DS test, use a separate save directory with fresh files or copies of those files. <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#saves-and-backups">Save and backup notes</a></p>
-        </aside>
-        <p>After reopening RetroArch, choose <strong>Load Core → DualBoy</strong>. For Nintendo DS, <a href="#nds">check the DS settings</a> before you start. Otherwise, choose <strong>Load Content</strong> and open one <code>.gb</code>, <code>.gbc</code> or <code>.gba</code> file you have permission to use.</p>
-        <p>Under <strong>Quick Menu → Core Options</strong>, choose <strong>Display Mode → Dual</strong> and <strong>Dual-screen Layout → Side by Side</strong>. Move the selection on one pad. Does it move on just one side of the TV? Try the other pad. You’ll hear Player 1’s audio.</p>
-        <h3>Which controller is mine?</h3>
-        <p>DualBoy starts with <a href="https://github.com/desm-it/DualBoy/blob/main/README.md#players-screens-and-audio">RetroArch ports 1 and 2</a>. On a Steam Deck the built-in controls may already have port 1. If your pads show up on 2 and 3, set <strong>Maximum Users</strong> to at least 3 in RetroArch. Then choose ports 2 and 3 under <strong>Player 1 Controller</strong> and <strong>Player 2 Controller</strong> in the core options.</p>
-        <p>I also <a href="https://github.com/desm-it/DualBoy/commit/2575ccd6c59858189361bf211760011d99b7bb26">changed how Swap Screens works</a>. If we trade seats, we can flip the views and keep our controllers. I’m still driving the pink car.</p>
-        <h3>Join the same game</h3>
-        <p>For GB, GBC and GBA, check that <strong>Local Link</strong> is <strong>Enabled</strong> before playing. Changing it mid-game on GBA resets both handhelds. Open the link menu on each side and follow the game’s instructions. A game needs its own multiplayer mode for the two handhelds to play together.</p>
+
+      <section class="step" id="install">
+        <h2>Add it to RetroArch</h2>
+        <p>On the Deck, switch to Desktop Mode and open the copy of RetroArch you use in Game Mode. Find these two folders under <strong>Settings → Directory</strong>.</p>
+        <ul>
+          <li>Copy <code>build-linux-x86_64/dualboy_libretro.so</code> to <strong>Cores</strong>.</li>
+          <li>Copy <code>dualboy_libretro.info</code> to <strong>Core Info</strong>. If that folder is read-only, select a writable one.</li>
+        </ul>
+        <p>The <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md">Steam Deck guide</a> covers Flatpak and EmuDeck paths.</p>
       </section>
-      <section aria-labelledby="cartridges-title">
-        <h2 id="cartridges-title">If each player has a different cartridge</h2>
-        <p>Use two files from the same family. GB and GBC can be paired, GBA needs two GBA files, and DS needs two DS files. The games still need compatible link modes. Choose <strong>Load Subsystem → DualBoy two-player link</strong> and add Player 1’s file before Player 2’s.</p>
-        <p>If your launcher expects one file, save a text file called <code>two-players.m3u</code> beside the cartridges. Replace the example names with your own filenames in player order. Open the playlist with <strong>Load Content</strong>. DualBoy uses each cartridge’s name for its save.</p>
-        <pre><code>player-one.gba
-player-two.gba</code></pre>
+
+      <section class="step" id="saves">
+        <h2>Back up your saves</h2>
+        <p>Note the <strong>Save Files</strong> and <strong>Save States</strong> folders under <strong>Settings → Directory</strong>. Close RetroArch and copy both folders somewhere safe.</p>
       </section>
-      <section id="nds" aria-labelledby="nds-title">
-        <h2 id="nds-title">Where do the four Nintendo DS screens go?</h2>
-        <p>Before loading a DS game, <a href="#play">back up your saves</a> and turn off <strong>Rewind</strong> and <strong>Runahead</strong> in a <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#controllers-and-display">DualBoy per-core override</a>. DS save states are unavailable. Use the game’s own save menu and close the content normally.</p>
-        <div class="ds-example">
-          <figure class="ds-art">
-            <img src="./ds-layout.svg" width="320" height="244" alt="Player 1’s top screen and touchscreen form the left column. Player 2’s pair is on the right. Each lower screen has its own cursor.">
-            <figcaption>Look for a cyan dot on Player 1’s cursor and an orange one on Player 2’s.</figcaption>
-          </figure>
-          <div>
-            <p>With DualBoy selected, open one <code>.nds</code> file through <strong>Load Content</strong>. Both consoles get the same cartridge. Start with <strong>Nintendo DS Renderer → Software</strong> and <strong>Local Link → Disabled</strong> in Core Options.</p>
-            <p>In the side-by-side layout, each player gets a top screen with a touchscreen below it. Move your right stick to aim on the lower screen. Press the stick (<strong>R3</strong>) to tap, or use the right trigger (<strong>R2</strong>) while the cursor is visible.</p>
-          </div>
-        </div>
-        <h3>Trying DS local wireless</h3>
-        <p>Keep <strong>Software</strong> selected, enable <strong>Local Link</strong> and open the local multiplayer menu on both sides. Choosing OpenGL turns the link off. The two emulated consoles exchange packets inside DualBoy through melonDS’s <code>LocalMP</code>. Each needs a cartridge loaded. Download Play and online play aren’t supported.</p>
-        <p><strong>DS wireless is experimental.</strong> An earlier build stalled when a game started communicating. A separate test turned up a save that wouldn’t reopen. The <a href="https://github.com/desm-it/DualBoy/commit/78f30b7ba486f6649bf7c737e0d63c1e6980a277">wireless timing fix</a> and the <a href="https://github.com/desm-it/DualBoy/commit/427c4eaa83c94fd6e625219a649089634e1c3e07">fix for unfinished save writes</a> passed automated tests. The affected games still need a retest. The <a href="https://github.com/desm-it/DualBoy/blob/main/docs/status.md#unverified-runtime-boundaries-and-known-mvp-limits">test notes</a> don’t yet show a completed DS wireless game or two simultaneous touch inputs on a physical Deck.</p>
+
+      <section class="step" id="play">
+        <h2>Play side by side</h2>
+        <p>Connect both controllers and reopen RetroArch. Choose <strong>Load Core → DualBoy</strong>, then <strong>Load Content</strong> and open one <code>.gb</code>, <code>.gbc</code> or <code>.gba</code> file. Each player gets a separate save.</p>
+        <p>Leave <strong>Local Link</strong> on and choose multiplayer inside the game if it supports link play. Changing Local Link during a GBA session resets both handhelds.</p>
       </section>
-      <aside class="note" aria-label="What the tests cover">
-        <p><strong>Check the build without your own files.</strong> Run <code>make test-linux-x86_64</code> from the checkout. The suite uses generated cartridges. An earlier GBA build ran on a physical Steam Deck and crashed on startup with some games. The fix passed automated tests. The affected games and a two-Bluetooth-controller session still need a live check. <a href="https://github.com/desm-it/DualBoy/blob/main/docs/status.md">Implementation status</a></p>
-      </aside>
+
+      <details>
+        <summary>When one controller doesn’t respond</summary>
+        <p>The Deck’s built-in controls may take port 1. If your pads show up on ports 2 and 3, set RetroArch’s <strong>Maximum Users</strong> to at least 3. In <strong>Quick Menu → Core Options</strong>, set <strong>Player 1 Controller</strong> to port 2 and <strong>Player 2 Controller</strong> to port 3. If you see only one screen, check <strong>Display Mode → Dual</strong> and <strong>Dual-screen Layout → Side by Side</strong>.</p>
+      </details>
+
+      <details>
+        <summary>When each player has a different cartridge</summary>
+        <p>Game Boy and Game Boy Color can be paired. Use two GBA files for GBA or two DS files for Nintendo DS. Choose <strong>Load Subsystem → DualBoy two-player link</strong> and add the files in player order.</p>
+        <p>For launchers that expect one file, put the two cartridge filenames on separate lines in an <code>.m3u</code> file beside them. Open the playlist with <strong>Load Content</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Before trying Nintendo DS</summary>
+        <p id="nds">DS wireless play is experimental. It hasn’t been verified with retail games on a Steam Deck.</p>
+        <p>Choose a separate save folder and <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#controllers-and-display">turn off Rewind and Runahead</a> before loading an <code>.nds</code> file. Start with the <strong>Software</strong> renderer and <strong>Local Link</strong> off. Save in the game itself.</p>
+        <p>Use the right stick to aim at the lower screen and press the stick (<strong>R3</strong>) to tap. To try wireless play, leave <strong>Software</strong> selected and turn on <strong>Local Link</strong>.</p>
+      </details>
     </div>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <p>Find source, build notes, and current platform details in the <a href="https://github.com/desm-it/DualBoy">DualBoy repository</a>.</p>
+      <a href="https://github.com/desm-it/DualBoy#readme">Full DualBoy README</a>
     </div>
   </footer>
 </body>
