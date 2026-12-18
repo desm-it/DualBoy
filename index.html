@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DualBoy · Two-player RetroArch setup for Steam Deck</title>
-  <meta name="description" content="Set up DualBoy for two players on one Steam Deck in RetroArch. Start with Game Boy, Game Boy Color or Game Boy Advance. Nintendo DS local wireless is experimental.">
+  <meta name="description" content="Download the prebuilt DualBoy core for RetroArch on Steam Deck. Set up two controllers for split-screen Game Boy, GBA or Nintendo DS games.">
   <link rel="canonical" href="https://desm-it.github.io/DualBoy/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DualBoy">
@@ -22,7 +22,7 @@
       <div class="masthead">
         <h1 id="page-title">DualBoy</h1>
         <nav aria-label="Guide navigation">
-          <a href="#build">Setup</a>
+          <a href="#download">Setup</a>
           <a href="https://github.com/desm-it/DualBoy">GitHub</a>
         </nav>
       </div>
@@ -32,33 +32,33 @@
     </header>
 
     <div class="guide">
-      <section class="step" id="build">
-        <h2>Build the core</h2>
-        <p>Install RetroArch on your Steam Deck. You can build DualBoy on another computer with Git, Make and Docker. Check that Docker can run <code>linux/amd64</code> containers, then run these commands in a terminal.</p>
-        <pre><code>git clone --recurse-submodules https://github.com/desm-it/DualBoy.git
-cd DualBoy
-make linux-x86_64</code></pre>
+      <section class="step" id="download">
+        <h2>Get the core</h2>
+        <p>Switch to Desktop Mode on your Steam Deck. <strong><a href="https://github.com/desm-it/DualBoy/releases/download/v0.1.0/DualBoy-0.1.0-steam-deck-x86_64.zip">Download DualBoy v0.1.0 for Steam Deck (ZIP)</a></strong> and extract it in Dolphin. The Linux x86-64 core is already built.</p>
+        <p>To verify your download, compare its SHA-256 hash with <code>SHA256SUMS</code> on the <a href="https://github.com/desm-it/DualBoy/releases/tag/v0.1.0">release page</a>.</p>
       </section>
 
       <section class="step" id="install">
         <h2>Add it to RetroArch</h2>
-        <p>On the Deck, switch to Desktop Mode and open the copy of RetroArch you use in Game Mode. Find these two folders under <strong>Settings → Directory</strong>.</p>
+        <p>Install RetroArch if you haven’t already. In Desktop Mode, open the copy you use in Game Mode. Under <strong>Settings → Directory</strong>, note <strong>Cores</strong>, <strong>Core Info</strong>, <strong>Save Files</strong> and <strong>Save States</strong>. If <strong>Core Info</strong> is read-only, see the <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#find-retroarchs-active-directories">Steam Deck guide</a> before changing it.</p>
+        <p>Close RetroArch. In Dolphin, copy the two extracted files into the folders you noted.</p>
         <ul>
-          <li>Copy <code>build-linux-x86_64/dualboy_libretro.so</code> to <strong>Cores</strong>.</li>
-          <li>Copy <code>dualboy_libretro.info</code> to <strong>Core Info</strong>. If that folder is read-only, select a writable one.</li>
+          <li><code>dualboy_libretro.so</code> goes in <strong>Cores</strong>.</li>
+          <li><code>dualboy_libretro.info</code> goes in <strong>Core Info</strong>.</li>
         </ul>
-        <p>The <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md">Steam Deck guide</a> covers Flatpak and EmuDeck paths.</p>
       </section>
 
       <section class="step" id="saves">
         <h2>Back up your saves</h2>
-        <p>Note the <strong>Save Files</strong> and <strong>Save States</strong> folders under <strong>Settings → Directory</strong>. Close RetroArch and copy both folders somewhere safe.</p>
+        <p>With RetroArch closed, copy your <strong>Save Files</strong> and <strong>Save States</strong> folders somewhere safe before loading content.</p>
+        <p>Check the filenames too. <code>game.gba</code> and <code>game.nds</code> both look for <code>game.srm</code> in a shared save folder. Give different games distinct names before you start, or use separate save folders.</p>
       </section>
 
       <section class="step" id="play">
         <h2>Play side by side</h2>
         <p>Connect both controllers and reopen RetroArch. Choose <strong>Load Core → DualBoy</strong>, then <strong>Load Content</strong> and open one <code>.gb</code>, <code>.gbc</code> or <code>.gba</code> file. Each player gets a separate save.</p>
         <p>Leave <strong>Local Link</strong> on and choose multiplayer inside the game if it supports link play. Changing Local Link during a GBA session resets both handhelds.</p>
+        <p>An earlier build loaded on a physical Steam Deck. This release still needs on-device verification, so start with a short session and check both saves after reloading.</p>
       </section>
 
       <details>
@@ -77,6 +77,12 @@ make linux-x86_64</code></pre>
         <p id="nds">DS wireless play is experimental. It hasn’t been verified with retail games on a Steam Deck.</p>
         <p>Choose a separate save folder and <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#controllers-and-display">turn off Rewind and Runahead</a> before loading an <code>.nds</code> file. Start with the <strong>Software</strong> renderer and <strong>Local Link</strong> off. Save in the game itself.</p>
         <p>Use the right stick to aim at the lower screen and press the stick (<strong>R3</strong>) to tap. To try wireless play, leave <strong>Software</strong> selected and turn on <strong>Local Link</strong>.</p>
+      </details>
+
+      <details id="build">
+        <summary>Build from source</summary>
+        <p>The <a href="https://github.com/desm-it/DualBoy/releases/download/v0.1.0/DualBoy-0.1.0-source.tar.gz">DualBoy-0.1.0-source.tar.gz</a> archive includes all four pinned dependencies. Extract it and run <code>make linux-x86_64</code> in the extracted folder.</p>
+        <p>This requires Make and Docker with <code>linux/amd64</code> container support. The <a href="https://github.com/desm-it/DualBoy/blob/main/docs/steam-deck.md#build-or-transfer-the-core">build instructions</a> also cover cloning the repository with Git.</p>
       </details>
     </div>
   </main>
