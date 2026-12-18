@@ -1,35 +1,15 @@
 # Steam Deck setup
 
-> A pre-NDS Linux x86-64 core was installed and launched through RetroArch on a
-> physical Steam Deck. That result does not validate the new NDS engine. NDS
-> local wireless, multitouch, performance, suspend/resume, long-session save
-> reliability, and compatibility still require the smoke checks below.
+**[Download DualBoy v0.1.0 for Steam Deck](https://github.com/desm-it/DualBoy/releases/download/v0.1.0/DualBoy-0.1.0-steam-deck-x86_64.zip)**.
+Extract the Linux x86-64 ZIP in Desktop Mode. The two files to copy,
+`dualboy_libretro.so` and `dualboy_libretro.info`, are at the root of the ZIP.
+The [v0.1.0 release page](https://github.com/desm-it/DualBoy/releases/tag/v0.1.0)
+also has `SHA256SUMS` and `DualBoy-0.1.0-source.tar.gz`.
 
-## Build or transfer the core
-
-DualBoy's reference artifact is Linux x86-64, the Steam Deck's native userspace
-architecture. From a development checkout with Docker:
-
-```sh
-git submodule update --init --recursive
-make test-linux-x86_64
-make symbols-linux-x86_64
-```
-
-Transfer these two files to the Deck:
-
-- `build-linux-x86_64/dualboy_libretro.so`
-- `dualboy_libretro.info`
-
-If conveying the binary to anyone else, use the CMake install tree for the
-binary, notices, and license texts, and also accompany it with complete
-corresponding source and build scripts through a GPLv3-compliant distribution
-method. The install tree alone is not a redistributable source bundle. A
-personal copy between your own machines does not replace those materials in a
-redistributable package.
-
-Do not copy a macOS or ARM host build. On the Deck, `file
-dualboy_libretro.so` should identify an x86-64 ELF shared object.
+> A pre-NDS Linux x86-64 core loaded in RetroArch on a physical Steam Deck.
+> This release still needs on-device verification, including controller behavior,
+> suspend/resume and long-session saves. Nintendo DS local wireless is experimental.
+> See [implementation status](status.md) and try the first-run checklist below.
 
 ## Find RetroArch's active directories
 
@@ -52,10 +32,11 @@ For the Flathub build, a common writable core location is:
 /home/deck/.var/app/org.libretro.RetroArch/config/retroarch/cores
 ```
 
-Its packaged Core Info location may be read-only. Point RetroArch's Core Info
-directory at a writable directory under its Flatpak configuration tree before
-copying `dualboy_libretro.info`, or use the distribution's supported packaging
-mechanism.
+Its packaged Core Info location may be read-only. Use the distribution's
+supported packaging mechanism or set **Core Info** to a writable folder under
+the Flatpak configuration tree. To keep the other cores' metadata available
+when switching folders, copy the existing `.info` files into the new folder
+before adding DualBoy's.
 
 An EmuDeck installation commonly links RetroArch battery saves into:
 
@@ -74,16 +55,39 @@ directory, and EmuDeck configuration changes can update paths.
 
 ## Install
 
-1. Copy `dualboy_libretro.so` to the recorded Cores directory.
-2. Copy `dualboy_libretro.info` to the recorded writable Core Info directory.
-3. Restart RetroArch or refresh core information.
-4. Open **Load Core** and select **DualBoy**.
-5. Open **Information > Core Information** and confirm the supported extensions
+1. Close RetroArch and back up both the **Save Files** and **Save States** folders.
+2. In Dolphin, copy `dualboy_libretro.so` to **Cores**.
+3. Copy `dualboy_libretro.info` to the writable **Core Info** folder.
+4. Reopen RetroArch. Choose **Load Core > DualBoy**.
+5. In **Information > Core Information**, confirm the supported extensions
    include `gb|gbc|gba|nds|m3u` and the license is GPLv3.
 
 An EmuDeck update does not know how to reinstall this project-specific core. Keep
-the two source files somewhere outside generated RetroArch directories so they
-can be restored after an update or configuration reset.
+the ZIP somewhere outside generated RetroArch directories so you can restore the
+two files after an update or configuration reset.
+
+## Build or transfer the core
+
+To build the Linux x86-64 core instead, use Git, Make, and Docker with
+`linux/amd64` container support:
+
+```sh
+git clone --branch v0.1.0 --recurse-submodules https://github.com/desm-it/DualBoy.git
+cd DualBoy
+make test-linux-x86_64
+make symbols-linux-x86_64
+```
+
+Transfer `build-linux-x86_64/dualboy_libretro.so` and `dualboy_libretro.info`
+to the Deck, then follow the same [install steps](#install). On the Deck,
+`file dualboy_libretro.so` should identify an x86-64 ELF shared object.
+
+If conveying the binary to anyone else, use the CMake install tree for the
+binary, notices, and license texts, and also accompany it with complete
+corresponding source and build scripts through a GPLv3-compliant distribution
+method. The install tree alone is not a redistributable source bundle. A
+personal copy between your own machines does not replace those materials in a
+redistributable package.
 
 ## BIOS and firmware
 
@@ -322,6 +326,11 @@ check.
 
 ## Troubleshooting
 
+- **A game fails to open after you played another system.** Check the save
+  folder for a filename collision. For example, `game.gba` and `game.nds`
+  both use `game.srm` there. A larger save can cause a load error. Back up
+  the folder and try a separate empty save directory before moving any
+  existing files. See [save names](saves.md#canonical-names).
 - **DualBoy is not listed:** verify both the Core and Core Info paths, file
   permissions, and the x86-64 ELF architecture.
 - **Core loads but a playlist does not:** use a real local path, exactly two

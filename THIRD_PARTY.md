@@ -1,7 +1,8 @@
 # Third-party software
 
-DualBoy uses exact Git submodule commits. A normal build must not fetch a branch
-tip. Initialize the recorded objects with `git submodule update --init --recursive`.
+DualBoy uses exact Git submodule commits. In a Git checkout, initialize the
+recorded objects with `git submodule update --init --recursive`. The complete
+release source archive already includes the dependencies used by the build.
 
 ## Pins verified 2026-09-08
 
@@ -52,12 +53,15 @@ from PR #318 stay under MPL-2.0. SameBoy remains under its Expat license, which
 permits combination and redistribution when its notice is retained. The
 Libretro API header retains its embedded MIT notice.
 
-melonDS is GPL-3.0-or-later. Because it is statically linked into
-`dualboy_libretro`, the combined executable work and a binary distribution
-containing it must be conveyed under GPLv3-compatible terms and with complete
-corresponding source/build material as applicable. This does not erase the
-file-level MPL-2.0, Expat, or MIT grants on their respective sources. The selected
-melonDS core also compiles its bundled Teakra (MIT), FatFs (BSD-like one-clause),
+The mGBA build also compiles the bundled inih parser (BSD-3-Clause). Its
+notice from `third_party/mgba/src/third-party/inih/LICENSE.txt` is in `NOTICE`.
+
+melonDS is GPL-3.0-or-later. DualBoy statically links it into
+`dualboy_libretro` and distributes the combined core under GPLv3. Under
+MPL-2.0 section 3.3, the MPL-covered files in this larger work are available
+under either MPL-2.0 or GPLv3. The other component licenses remain intact.
+
+The melonDS core also compiles its bundled Teakra (MIT), FatFs (BSD-like one-clause),
 FreeBIOS replacement (BSD-2-Clause-style), blip-buf (LGPL-2.1-or-later),
 xxHash (BSD-2-Clause), Steve Reid SHA-1 (public domain), and tiny-AES-c (public
 domain/Unlicense) sources. Their notices are preserved in the submodule and
@@ -72,9 +76,12 @@ provenance notice and the full Apache-2.0 text. The included `khrplatform.h`
 carries its own Khronos permissive notice, retained in source and installed as
 a separate file.
 
-Binary distributors must include the installed notices and license texts and
-satisfy GPLv3 source-availability requirements in addition to the component
-notices. This file is an engineering inventory, not legal advice.
+For downloadable releases, include the installed notices and license texts.
+Offer the complete corresponding source alongside the binary at no extra
+charge (GPLv3 section 6(d)). Include the pinned dependency sources used by
+the build, the OpenGL transformer, the open boot ROM assembly and the build
+and installation scripts. A source archive containing only Git submodule
+references is incomplete.
 
 ## Update procedure
 

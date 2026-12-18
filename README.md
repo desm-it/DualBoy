@@ -5,7 +5,11 @@ emulation in RetroArch. It uses SameBoy, mGBA, and melonDS for Game Boy,
 Game Boy Color, Game Boy Advance, and Nintendo DS. The reference build targets
 Linux x86-64.
 
-**[DualBoy quick-start guide](https://desm-it.github.io/DualBoy/)** · [Build](#build) · [Steam Deck setup](docs/steam-deck.md)
+**[Download DualBoy v0.1.0 for Steam Deck](https://github.com/desm-it/DualBoy/releases/download/v0.1.0/DualBoy-0.1.0-steam-deck-x86_64.zip)** · [Quick-start guide](https://desm-it.github.io/DualBoy/) · [Build from source](#build)
+
+The prebuilt Linux x86-64 ZIP includes `dualboy_libretro.so` and
+`dualboy_libretro.info`. For `SHA256SUMS` and the complete source, see the
+[v0.1.0 release](https://github.com/desm-it/DualBoy/releases/tag/v0.1.0).
 
 ## Put two players on one screen
 
@@ -13,12 +17,14 @@ If a friend brings a second controller, start with one Game Boy, Game Boy Color,
 or Game Boy Advance cartridge file you have permission to use. Each player gets
 an independent instance of the same cartridge, with their own controls and save.
 
-1. [Build the Linux x86-64 core](#build) and [install both files in RetroArch](#install-in-retroarch).
+1. Extract the ZIP in Desktop Mode and [copy both files into RetroArch](#install-in-retroarch).
 2. Choose **Load Core → DualBoy**, then **Load Content** and open the cartridge.
 3. If you need to adjust the view, check **Display Mode → Dual** and **Dual-screen Layout → Side by Side** under **Quick Menu → Core Options**. Check **Local Link → Enabled** for software that supports link play. Switching Local Link during a GBA session resets both instances.
 
-Nintendo DS local wireless remains experimental. See [implementation status](docs/status.md)
-for automated test coverage and the remaining RetroArch and physical Steam Deck checks.
+This build ran generated GB, GBC, GBA and DS test cartridges in Linux
+RetroArch. It still needs testing on a physical Steam Deck. Start with a
+short session and check both saves after reloading. Nintendo DS local wireless
+remains experimental. See [implementation status](docs/status.md) for details.
 
 ## Index
 
@@ -39,9 +45,12 @@ commercial ROMs, BIOS files, firmware, user saves, or private artifacts.
 
 ## Build
 
-The reference build needs Git, Make, and Docker with `linux/amd64` container support.
+Skip this section if you downloaded the Steam Deck ZIP. Building from source
+needs Make and Docker with `linux/amd64` container support.
 
-Initialize the pinned upstream revisions before any build:
+The [source bundle](https://github.com/desm-it/DualBoy/releases/download/v0.1.0/DualBoy-0.1.0-source.tar.gz)
+includes the pinned dependencies. Extract it and run the Make commands below
+from the extracted directory. If you cloned the repository with Git, first run
 
 ```sh
 git submodule update --init --recursive
@@ -86,22 +95,23 @@ prefix.
 
 ## Install in RetroArch
 
-RetroArch directory locations are configurable. Check **Settings > Directory**
-for the active Core, Core Info, System/BIOS, Save Files, and Save States paths
-rather than assuming a platform default.
+1. In Steam Deck Desktop Mode, open the same RetroArch installation you use in
+   Game Mode. In **Settings > Directory**, note **Cores**, **Core Info**,
+   **Save Files**, and **Save States**. If **Core Info** is read-only, see the
+   [Steam Deck setup](docs/steam-deck.md#find-retroarchs-active-directories)
+   before changing it.
+2. Close RetroArch and back up your **Save Files** and **Save States** folders.
+   If different games share a name, such as `game.gba` and `game.nds`, use
+   separate save folders. Both look for `game.srm`.
+3. In Dolphin, copy `dualboy_libretro.so` into **Cores** and
+   `dualboy_libretro.info` into the writable **Core Info** directory.
+4. Reopen RetroArch and select **Load Core > DualBoy**.
 
-1. Copy `dualboy_libretro.so` into the Core directory.
-2. Copy `dualboy_libretro.info` into a writable Core Info directory.
-3. Restart RetroArch or refresh its core information files, then confirm that
-   **DualBoy** appears in **Information > Core Information**.
-4. Optionally put a valid `gba_bios.bin` in the configured System/BIOS directory.
-   GBA can run without it; an invalid image is ignored. SameBoy's open boot ROMs
-   are embedded. NDS uses melonDS's built-in free BIOS and generated firmware;
-   DualBoy does not read or ship Nintendo DS BIOS or firmware dumps.
-
-If RetroArch's online updater owns a read-only info directory, select a writable
-Core Info path or install the `.info` file using the packaging mechanism for
-that RetroArch distribution.
+GBA can run without an external BIOS. To use one, put a valid `gba_bios.bin` in
+the configured **System/BIOS** directory. An invalid image is ignored. SameBoy
+includes open boot ROMs. For DS, DualBoy uses melonDS's built-in free BIOS and
+generates firmware for each console. See [saves and save states](#saves-and-save-states)
+before trying DS.
 
 ## Load content
 

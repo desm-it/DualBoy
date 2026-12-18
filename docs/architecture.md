@@ -300,7 +300,7 @@ complete. This does not change linked state behavior for SameBoy or mGBA.
 Exact upstream revisions are Git submodule gitlinks documented in
 [`THIRD_PARTY.md`](../THIRD_PARTY.md). The reference x86-64 build uses
 `debian:bookworm-slim` at image digest
-`sha256:88200866dfff7ea7f5cbcb6ec7c8a701889efe6fe859fe64d6990e4b07ea4171`
+`sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e`
 with the versioned package manifest under `tools/linux-x86_64`. Docker is
 explicitly asked for `linux/amd64`, so an ARM development host cannot silently
 produce the wrong architecture.

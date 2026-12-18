@@ -1,26 +1,30 @@
 DualBoy distribution notices
 ============================
 
-DualBoy-authored source files are offered under MPL-2.0. The complete MPL-2.0
-text is in LICENSE. The statically linked dualboy_libretro binary includes
-melonDS, which is GPL-3.0-or-later. The combined binary and a distribution that
-contains it are therefore conveyed under GPLv3-compatible terms. The complete
-GPLv3 text is in third_party/melonDS/LICENSE and is installed as
-licenses/melonDS-GPL-3.0.txt by CMake.
+The combined dualboy_libretro core is distributed under the GNU General Public
+License, version 3 (GPLv3). It statically links melonDS (GPL-3.0-or-later).
+The full GPLv3 text is in third_party/melonDS/LICENSE in the source tree and
+licenses/melonDS-GPL-3.0.txt in the binary package.
+
+DualBoy-authored and mGBA source files covered by MPL-2.0 remain available
+under MPL-2.0 (see LICENSE). As part of this larger work, these files are
+also distributed under GPLv3 as permitted by MPL-2.0 section 3.3.
 
 Component inventory
 -------------------
 
 * melonDS, copyright the melonDS authors and contributors:
   GPL-3.0-or-later. Source: https://github.com/melonDS-emu/melonDS
-  DualBoy compiles a hash-verified build-tree adaptation of
-  `GPU2D_OpenGL.cpp` that initializes and releases two CPU vertex arrays omitted
-  by the pinned destructor. The generated source retains melonDS's GPL terms;
-  exact provenance and source-distribution requirements are in THIRD_PARTY.md.
+  On 8 September 2026 DualBoy added a build-time modification to
+  `GPU2D_OpenGL.cpp` to initialize and release two CPU vertex arrays.
+  The generated source retains melonDS's GPL terms. See THIRD_PARTY.md
+  for the exact revision and details of the modification.
 * SameBoy, copyright (c) 2015-2026 Lior Halphon:
   Expat. Source: https://github.com/LIJI32/SameBoy
 * mGBA and the libretro/mgba PR #318 snapshot:
   MPL-2.0. Source: https://github.com/libretro/mgba
+* inih, bundled with mGBA, copyright (C) 2009-2020 Ben Hoyt:
+  BSD-3-Clause. Source: https://github.com/benhoyt/inih
 * Libretro API header, copyright (C) 2010-2024 The RetroArch team:
   MIT. Source: https://github.com/libretro/libretro-common
 
@@ -91,5 +95,35 @@ ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
 (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
 LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+inih BSD-3-Clause notice
+------------------------
+
+The "inih" library is distributed under the New BSD license:
+
+Copyright (c) 2009, Ben Hoyt
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of Ben Hoyt nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY BEN HOYT ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL BEN HOYT BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

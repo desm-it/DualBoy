@@ -1,6 +1,46 @@
 # Implementation status
 
-Last updated: 2026-09-09.
+Last updated: 2026-12-18.
+
+## Steam Deck download, v0.1.0
+
+The downloadable core targets Linux x86-64. The December build refreshed
+the Bookworm image digest in [the toolchain](../tools/linux-x86_64/Dockerfile)
+and the `ca-certificates` pin from `20250419~deb12u1` to `20250419~deb12u2`
+after the older security package left the repository. The four upstream
+commits stayed fixed.
+
+On 18 December 2026, `make test-linux-x86_64 symbols-linux-x86_64` passed
+all 10 tests and the Libretro export check in the new `linux/amd64`
+container on an ARM64 Mac. The shared object exports 25 Libretro symbols.
+
+`make asan-linux-native LINUX_NATIVE_ASAN_BUILD_DIR=build-release-native-asan`
+also completed all 10 tests on Linux ARM64. The log had no AddressSanitizer
+or LeakSanitizer findings. It repeated the 22 recoverable UBSan diagnostics
+documented below, six in SameBoy and sixteen in melonDS. Those findings
+remain open.
+
+RetroArch 1.14.0 on Debian Bookworm x86-64 loaded this core in an Xvfb
+session with SDL2 video and an ALSA null device. The test used the
+cartridge generators in [libretro_smoke.c](../tests/libretro_smoke.c),
+one distinct filename per system, with rewind and runahead off.
+
+```sh
+xvfb-run -a retroarch -v -c /tmp/ra.cfg --max-frames=120 --max-frames-ss \
+  --max-frames-ss-path="$PWD/frame.png" -L /tmp/cores/dualboy_libretro.so "$cartridge"
+```
+
+All four sessions completed and unloaded the core. The final frames
+measured 320 × 144 for GB and GBC, 480 × 160 for GBA and 512 × 384 for DS.
+An earlier run used the same stem for all four filenames. The DS session
+rejected an oversized save left by a different system. The [setup guide](steam-deck.md#troubleshooting)
+explains how to avoid this collision.
+
+These are launch checks with generated content. Physical Deck controls,
+game compatibility, audible output, wireless multiplayer, GPU acceleration
+and long play sessions still need on-device verification.
+
+## September 2026 implementation notes
 
 DualBoy now has a Nintendo DS engine implementation in addition to its existing
 GB/GBC/GBA engines. The post-integration Linux x86-64 release suite and generated
